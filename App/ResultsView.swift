@@ -50,7 +50,7 @@ struct ResultsView: View {
                 } label: {
                     Image(systemName: "slider.horizontal.3")
                 }
-                .accessibilityLabel(L("Ajustar qué cuenta como casi", "Adjust what counts as almost"))
+                .accessibilityLabel(L("Ajustar qué cuenta como coincidencia", "Adjust what counts as almost"))
             }
         }
         .sheet(isPresented: $showingTuning) {
@@ -154,7 +154,7 @@ struct ResultsView: View {
                     } label: {
                         PulseMarker()
                     }
-                    .accessibilityLabel(L("Ver el near miss del \(Phrase.date(miss.mine.day))", "See the near miss of \(Phrase.date(miss.mine.day))"))
+                    .accessibilityLabel(L("Ver la coincidencia del \(Phrase.date(miss.mine.day))", "See the near miss of \(Phrase.date(miss.mine.day))"))
                 }
             }
         }
@@ -269,9 +269,9 @@ struct ResultsView: View {
     private func label(for miss: NearMiss, at index: Int) -> String {
         guard let comparison = model.comparison else { return "" }
         if comparison.matches.isEmpty { return L("LO MÁS CERCA QUE ESTUVIERON", "THE CLOSEST YOU EVER GOT") }
-        if comparison.matches.count == 1 { return L("EL NEAR MISS", "THE NEAR MISS") }
-        let position = L("NEAR MISS \(index + 1) DE \(comparison.matches.count)", "NEAR MISS \(index + 1) OF \(comparison.matches.count)")
-        return miss == comparison.closest ? position + L(" · EL MÁS CERCANO", " · THE CLOSEST") : position
+        if comparison.matches.count == 1 { return L("LA COINCIDENCIA", "THE NEAR MISS") }
+        let position = L("COINCIDENCIA \(index + 1) DE \(comparison.matches.count)", "NEAR MISS \(index + 1) OF \(comparison.matches.count)")
+        return miss == comparison.closest ? position + L(" · LA MÁS CERCANA", " · THE CLOSEST") : position
     }
 
     private var sceneKey: String {
@@ -435,7 +435,7 @@ struct OverviewCard: View {
                     Text(L("No hay con qué comparar.", "Nothing to compare."))
                         .font(Theme.title(26))
                         .foregroundStyle(Theme.text)
-                    Text(L("Alguno de los dos rastros no tiene lugares en ese periodo. Prueba quitando la fecha en que se conocieron.", "One of the two trails has no places in that period. Try removing the date you met."))
+                    Text(L("Alguno de los dos recorridos no tiene lugares en ese periodo. Prueba quitando la fecha en que se conocieron.", "One of the two trails has no places in that period. Try removing the date you met."))
                         .font(.footnote)
                         .foregroundStyle(Theme.muted)
                     Spacer(minLength: 0)
@@ -542,7 +542,7 @@ struct TuningSheet: View {
         let index = ResultsView.distances.firstIndex(of: model.tolerance.meters) ?? 2
 
         VStack(alignment: .leading, spacing: 18) {
-            Text(L("¿Qué cuenta como “casi”?", "What counts as “almost”?"))
+            Text(L("¿Qué cuenta como coincidencia?", "What counts as “almost”?"))
                 .font(Theme.title(24))
                 .foregroundStyle(Theme.text)
                 .padding(.top, 8)

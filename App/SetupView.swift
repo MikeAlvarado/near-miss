@@ -23,7 +23,7 @@ struct SetupView: View {
                     Text(L("Tres pasos", "Three steps"))
                         .font(Theme.title(38))
                         .foregroundStyle(Theme.text)
-                    Text(L("Cada quien lee sus fotos en su teléfono y se mandan el rastro.", "Each of you reads your photos on your own phone, then you send each other the trail."))
+                    Text(L("Cada quien lee sus fotos en su teléfono y le manda su recorrido al otro.", "Each of you reads your photos on your own phone, then you send each other the trail."))
                         .font(.subheadline)
                         .foregroundStyle(Theme.muted)
                 }
@@ -31,9 +31,9 @@ struct SetupView: View {
 
                 if model.demo != nil { demoBanner }
 
-                step(number: 1, title: L("Tu rastro", "Your trail"), color: Theme.coral, done: model.myTrail != nil) { myTrailStep }
+                step(number: 1, title: L("Tu recorrido", "Your trail"), color: Theme.coral, done: model.myTrail != nil) { myTrailStep }
                 step(number: 2, title: L("Mándaselo a tu pareja", "Send it to your partner"), color: Theme.text, done: false) { shareStep }
-                step(number: 3, title: L("El rastro de tu pareja", "Your partner's trail"), color: Theme.teal, done: model.partnerTrail != nil) { partnerStep }
+                step(number: 3, title: L("El recorrido de tu pareja", "Your partner's trail"), color: Theme.teal, done: model.partnerTrail != nil) { partnerStep }
 
                 Button(L("Pintar el mapa", "Paint the map"), action: showResults)
                     .buttonStyle(PrimaryButtonStyle())
@@ -80,7 +80,7 @@ struct SetupView: View {
                 Text(L("Leyendo tus fotos…", "Reading your photos…")).foregroundStyle(Theme.muted)
             }
         case .denied:
-            Text(L("Sin permiso para ver tus fotos no hay rastro. Puedes darlo en Ajustes.", "Without access to your photos there is no trail. You can allow it in Settings."))
+            Text(L("Sin permiso para ver tus fotos no se puede armar tu recorrido. Puedes darlo en Ajustes.", "Without access to your photos there is no trail. You can allow it in Settings."))
                 .font(.footnote)
                 .foregroundStyle(Theme.coral)
             Button(L("Abrir Ajustes", "Open Settings")) {
@@ -99,9 +99,9 @@ struct SetupView: View {
 
     @ViewBuilder
     private var shareStep: some View {
-        Text(L("Tu pareja necesita tu rastro, y tú el suyo. Se manda como un archivo por AirDrop o Mensajes.", "Your partner needs your trail, and you need theirs. It is sent as a file over AirDrop or Messages."))
+        Text(L("Tu pareja necesita tu recorrido, y tú el suyo. Se manda como un archivo por AirDrop o Mensajes.", "Your partner needs your trail, and you need theirs. It is sent as a file over AirDrop or Messages."))
             .foregroundStyle(Theme.muted)
-        Button(L("Compartir mi rastro", "Share my trail")) { showingExport = true }
+        Button(L("Compartir mi recorrido", "Share my trail")) { showingExport = true }
             .buttonStyle(SecondaryButtonStyle())
             .disabled(model.myTrail == nil)
     }
@@ -132,7 +132,7 @@ struct SetupView: View {
 
     private var demoBanner: some View {
         HStack(alignment: .firstTextBaseline) {
-            Label(L("Demo: Ana y \(model.partnerName) no existen.", "Demo: Ana and \(model.partnerName) are not real."), systemImage: "theatermasks.fill")
+            Label(L("Ejemplo: Ana y \(model.partnerName) no existen.", "Demo: Ana and \(model.partnerName) are not real."), systemImage: "theatermasks.fill")
                 .font(.subheadline.weight(.medium))
             Spacer()
             Button(L("Salir", "Exit")) { model.leaveDemo() }
@@ -147,10 +147,10 @@ struct SetupView: View {
 
     private var demoMenu: some View {
         Menu {
-            Button(L("Demo: sí se cruzaron", "Demo: they did cross paths")) { model.startDemo(.match) }
-            Button(L("Demo: nunca se cruzaron", "Demo: they never crossed paths")) { model.startDemo(.noMatch) }
+            Button(L("Ejemplo: sí se cruzaron", "Demo: they did cross paths")) { model.startDemo(.match) }
+            Button(L("Ejemplo: nunca se cruzaron", "Demo: they never crossed paths")) { model.startDemo(.noMatch) }
         } label: {
-            Text(L("Probar con datos de demostración", "Try it with demo data"))
+            Text(L("Probar con un ejemplo", "Try it with demo data"))
                 .font(.subheadline.weight(.semibold))
                 .frame(maxWidth: .infinity, minHeight: 44)
         }
@@ -231,7 +231,7 @@ struct ExportSheet: View {
                     }
 
                     if let trail = model.myTrail {
-                        Text(L("Tu rastro tiene \(Phrase.places(trail.sightings.count)). Va directo a quien tú elijas; no pasa por ningún servidor de la app.", "Your trail has \(Phrase.places(trail.sightings.count)). It goes straight to whoever you choose; it never passes through any server of the app."))
+                        Text(L("Tu recorrido tiene \(Phrase.places(trail.sightings.count)). Va directo a quien tú elijas; no pasa por ningún servidor de la app.", "Your trail has \(Phrase.places(trail.sightings.count)). It goes straight to whoever you choose; it never passes through any server of the app."))
                             .font(.footnote)
                             .foregroundStyle(Theme.muted)
                     }

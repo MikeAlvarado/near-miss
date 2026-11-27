@@ -30,7 +30,7 @@ struct WelcomeView: View {
                     .foregroundStyle(Theme.coral)
                     .padding(.bottom, 12)
 
-                Text(verbatim: "You almost\nmet.")
+                Text(LocalizedStringKey(L("Estuvieron\n*así* de cerca.", "You almost\nmet.")))
                     .font(Theme.title(54))
                     .foregroundStyle(Theme.text)
 
