@@ -1,8 +1,9 @@
 import { motion, useReducedMotion, useScroll, useTransform, type MotionValue } from 'motion/react'
 import { useRef, type ReactNode } from 'react'
 import { LangToggle, useLang, type Lang } from './lang'
-import { ISSUES, REPO, asset, base } from './site'
+import { ISSUES, TESTFLIGHT, asset, base } from './site'
 import { TrailsCanvas } from './TrailsCanvas'
+import { Waitlist } from './Waitlist'
 import { WalkScene } from './WalkScene'
 
 const ease = [0.23, 1, 0.32, 1] as const
@@ -10,8 +11,11 @@ const ease = [0.23, 1, 0.32, 1] as const
 type Copy = {
   nav: { how: string; privacy: string; home: string; sections: string }
   eyebrow: string
+  title: { text: string; italic: string }
+  closing: ReactNode
   lede: string
   soon: string
+  beta: string
   code: string
   fine: string
   heroAlt: string
@@ -29,9 +33,12 @@ const copy: Record<Lang, Copy> = {
   es: {
     nav: { how: 'Cómo funciona', privacy: 'Privacidad', home: 'Near Miss, inicio', sections: 'Secciones' },
     eyebrow: 'Antes de conocerse',
+    title: { text: 'Estuvieron así de cerca.', italic: 'así' },
+    closing: <>¿Y ustedes, qué tan<br /><em>cerca</em> estuvieron?</>,
     lede: 'Tus fotos saben dónde estuviste cada día. Las de tu pareja también. Near Miss las compara y pinta en un mapa las veces que estuvieron a unas calles, sin saberlo.',
     soon: 'Pronto en TestFlight',
-    code: 'Ver el código',
+    beta: 'Prueba la beta en TestFlight',
+    code: 'Código abierto, muy pronto',
     fine: 'Para iPhone · Gratis · Tus fotos no salen de tu teléfono',
     heroAlt: 'Near Miss mostrando dos personas a 300 metros en la Alameda, el mismo día',
     marquee: ['a 300 m', 'el mismo día', 'sin saberlo', 'en la misma cuadra', 'a 4 min a pie', 'tres años antes', 'en el mismo concierto', 'a una calle'],
@@ -43,33 +50,36 @@ const copy: Record<Lang, Copy> = {
     },
     how: { label: 'Cómo funciona', title: <>Tres pasos, dos teléfonos,<br />ningún <em>servidor</em>.</> },
     steps: [
-      { title: 'Lee tus fotos', text: 'Near Miss toma solo la fecha y el lugar de cada foto. No abre ni copia ninguna imagen.', alt: 'Pantalla de bienvenida de Near Miss con dos rastros de luz' },
-      { title: 'Mándense el rastro', text: 'Cada quien genera un archivo pequeño con lugares aproximados y días, y se lo manda al otro por AirDrop o Mensajes.', alt: 'Mapa de México con los dos rastros pintándose en orden' },
-      { title: 'Pinta el mapa', text: 'Los dos rastros se dibujan en el orden en que pasaron y la cámara baja hasta la calle donde casi se cruzan.', alt: 'Mapa a nivel de calle con los dos puntos a 300 metros' },
+      { title: 'Lee tus fotos', text: 'Near Miss toma solo la fecha y el lugar de cada foto. No abre ni copia ninguna imagen.', alt: 'Pantalla de bienvenida de Near Miss con dos líneas de luz' },
+      { title: 'Mándense su recorrido', text: 'Cada quien genera un archivo pequeño con lugares aproximados y días, y se lo manda al otro por AirDrop o Mensajes.', alt: 'Mapa de México con los dos recorridos pintándose en orden' },
+      { title: 'Pinta el mapa', text: 'Los dos recorridos se dibujan en el orden en que pasaron y la cámara baja hasta la calle donde casi se cruzan.', alt: 'Mapa a nivel de calle con los dos puntos a 300 metros' },
     ],
     privacy: {
       label: 'Privacidad',
       title: <>Nada sale de tu iPhone<br />si tú no lo <em>mandas</em>.</>,
       lede: 'Lo único que viaja es el archivo que tú decides mandarle a tu pareja. Lo demás se queda en el teléfono.',
       facts: [
-        ['Servidor', 'Ninguno. No hay nada que hostear ni a dónde subir tus datos.'],
+        ['Servidor', 'Ninguno. No hay dónde subir tus datos.'],
         ['Cuenta', 'No hay registro, correo ni contraseña.'],
         ['Qué lee', 'La fecha y la ubicación de cada foto. Nunca la imagen.'],
         ['Precisión', 'Celdas de unos 150 m y el día. Tu pareja recibe eso, no direcciones exactas.'],
-        ['Mapa', 'Es el mapa de Apple: Apple ve qué zona se muestra, no tus fotos ni tus rastros.'],
-        ['Código', 'Abierto, con licencia MIT. Puedes leer cada línea.'],
+        ['Mapa', 'Es el mapa de Apple: Apple ve qué zona se muestra, no tus fotos ni tus recorridos.'],
+        ['Código', 'Será abierto, con licencia MIT. Lo publicamos muy pronto.'],
       ],
       more: 'Leer la política de privacidad completa →',
     },
-    numbers: [['0', 'servidores'], ['150 m', 'tamaño de cada celda'], ['2', 'teléfonos, nada más'], ['MIT', 'código abierto']],
+    numbers: [['0', 'servidores'], ['150 m', 'tamaño de cada celda'], ['2', 'teléfonos, nada más'], ['MIT', 'código abierto, muy pronto']],
     footer: { license: 'Licencia MIT', privacy: 'Privacidad', support: 'Soporte', links: 'Enlaces' },
   },
   en: {
     nav: { how: 'How it works', privacy: 'Privacy', home: 'Near Miss, home', sections: 'Sections' },
     eyebrow: 'Before you met',
+    title: { text: 'You almost met.', italic: 'almost' },
+    closing: <>Did you two<br /><em>almost</em> meet?</>,
     lede: "Your photos know where you were every day. So do your partner's. Near Miss compares them and paints on a map the times you were a few streets apart, without knowing it.",
     soon: 'Coming soon to TestFlight',
-    code: 'View the code',
+    beta: 'Try the beta on TestFlight',
+    code: 'Open source, code coming soon',
     fine: 'For iPhone · Free · Your photos never leave your phone',
     heroAlt: 'Near Miss showing two people 300 meters apart in a park, on the same day',
     marquee: ['300 m away', 'the same day', 'without knowing it', 'on the same block', 'a 4 min walk', 'three years earlier', 'at the same concert', 'one street over'],
@@ -95,11 +105,11 @@ const copy: Record<Lang, Copy> = {
         ['What it reads', 'The date and location of each photo. Never the image.'],
         ['Precision', 'Cells of about 150 m and the day. Your partner gets that, not exact addresses.'],
         ['Map', "It is Apple's map: Apple sees which area is shown, not your photos or your trails."],
-        ['Code', 'Open, under the MIT license. You can read every line.'],
+        ['Code', 'It will be open, under the MIT license. Coming soon.'],
       ],
       more: 'Read the full privacy policy →',
     },
-    numbers: [['0', 'servers'], ['150 m', 'size of each cell'], ['2', 'phones, nothing else'], ['MIT', 'open source']],
+    numbers: [['0', 'servers'], ['150 m', 'size of each cell'], ['2', 'phones, nothing else'], ['MIT', 'open source, coming soon']],
     footer: { license: 'MIT License', privacy: 'Privacy', support: 'Support', links: 'Links' },
   },
 }
@@ -149,6 +159,16 @@ function Phone({ shot, alt, className = '' }: { shot: string; alt: string; class
   )
 }
 
+/** "Coming soon" until the beta is approved; after that, the link to join it. */
+function BetaBadge({ soon, beta }: { soon: string; beta: string }) {
+  if (!TESTFLIGHT.live) return <span><i className="pulse" />{soon}</span>
+  return (
+    <a className="beta-link" href={TESTFLIGHT.url}>
+      <i className="pulse" />{beta} <span aria-hidden>→</span>
+    </a>
+  )
+}
+
 function GitHubMark() {
   return (
     <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden fill="currentColor">
@@ -192,7 +212,6 @@ export function App() {
         <nav aria-label={t.nav.sections}>
           <a href="#how">{t.nav.how}</a>
           <a href="#privacy">{t.nav.privacy}</a>
-          <a href={REPO}><GitHubMark /> GitHub</a>
           <LangToggle />
         </nav>
       </header>
@@ -203,16 +222,19 @@ export function App() {
             <motion.p className="label accent" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }}>
               {t.eyebrow}
             </motion.p>
-            <h1 className="display" lang="en">
-              <Reveal text="You almost met." italic="almost" />
+            <h1 className="display">
+              <Reveal key={t.title.text} text={t.title.text} italic={t.title.italic} />
             </h1>
             <motion.p className="lede" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.45, ease }}>
               {t.lede}
             </motion.p>
             <motion.div className="cta" initial={{ opacity: 0, y: 12 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8, delay: 0.6, ease }}>
-              <span className="button soon"><i className="pulse" />{t.soon}</span>
-              <a className="button ghost" href={REPO}><GitHubMark /> {t.code}</a>
+              <Waitlist />
             </motion.div>
+            <motion.p className="badges" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.7 }}>
+              <BetaBadge soon={t.soon} beta={t.beta} />
+              <span><GitHubMark /> {t.code}</span>
+            </motion.p>
             <motion.p className="fine" initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8, delay: 0.8 }}>
               {t.fine}
             </motion.p>
@@ -294,11 +316,14 @@ export function App() {
           <TrailsCanvas tone="orange" />
           <Rise className="container closing-inner">
             <img src={asset('icon.png')} alt="" width="88" height="88" className="closing-icon" />
-            <h2 className="display" lang="en">Did you two<br /><em>almost</em> meet?</h2>
+            <h2 className="display">{t.closing}</h2>
             <div className="cta">
-              <span className="button soon"><i className="pulse" />{t.soon}</span>
-              <a className="button ghost" href={REPO}><GitHubMark /> {t.code}</a>
+              <Waitlist />
             </div>
+            <p className="badges">
+              <BetaBadge soon={t.soon} beta={t.beta} />
+              <span><GitHubMark /> {t.code}</span>
+            </p>
           </Rise>
         </section>
       </main>
@@ -308,7 +333,6 @@ export function App() {
         <nav aria-label={t.footer.links}>
           <a href={`${base}privacidad/`}>{t.footer.privacy}</a>
           <a href={ISSUES}>{t.footer.support}</a>
-          <a href={REPO}>GitHub</a>
         </nav>
       </footer>
     </>

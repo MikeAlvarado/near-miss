@@ -10,7 +10,7 @@ const copy = {
   es: {
     aria: 'Animación: dos personas caminan y se detienen a 300 metros una de la otra, en la misma calle, el mismo día.',
     you: 'Tú',
-    label: 'Near miss 1 de 2 · El más cercano',
+    label: 'Coincidencia 1 de 2 · La más cercana',
     date: '17 de marzo de 2018',
     same: 'el mismo día',
     note: 'Tú y Beto, a unos 4 min a pie, sin saberlo.',

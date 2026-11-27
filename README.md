@@ -15,7 +15,7 @@ The screenshots show the demo mode. Ana, Beto and Carla do not exist.
 ## How it works
 
 1. **Read.** PhotoKit gives the app `creationDate` and `location` of each photo and video. The app never asks for image data.
-2. **Reduce.** Each photo becomes a [geohash](https://en.wikipedia.org/wiki/Geohash) cell of about 150 m and a day number. Duplicates collapse, so a day in one place is one entry. This list is your "trail" (*rastro*).
+2. **Reduce.** Each photo becomes a [geohash](https://en.wikipedia.org/wiki/Geohash) cell of about 150 m and a day number. Duplicates collapse, so a day in one place is one entry. This list is your "trail" (*recorrido*).
 3. **Exchange.** You export the trail as a small `.nearmiss` file and send it with AirDrop or Messages through the system share sheet. Your partner does the same. Opening the file in the app imports it.
 4. **Compare.** The app matches the two trails on your phone. The starting tolerance is 500 m on the same day; you can widen it up to 5 km and 7 days. You can also give the date you met, so only earlier days count.
 5. **Paint.** The result is a map. Both trails are drawn in the order they happened, then the camera comes down to street level and the two of you walk the last steps to where you almost met. The walk is drawn for the eye: a trail knows the place and the day, not the route. Swipe the cards to visit each near miss.
@@ -56,7 +56,7 @@ xcodegen generate
 open NearMiss.xcodeproj
 ```
 
-Pick an iPhone simulator and run. The simulator has almost no photos with a location, so use **Probar con datos de demostración** on the second screen: one demo has matches, the other shows the "closest you ever were" case.
+Pick an iPhone simulator and run. The simulator has almost no photos with a location, so use **Probar con un ejemplo** on the second screen: one demo has matches, the other shows the "closest you ever were" case.
 
 To run on your own iPhone, set your team under Signing & Capabilities. A free Apple ID works for a personal device.
 

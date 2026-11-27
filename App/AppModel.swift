@@ -72,7 +72,7 @@ final class AppModel {
             .components(separatedBy: CharacterSet.alphanumerics.inverted)
             .filter { !$0.isEmpty }
             .joined(separator: "-")
-        let fileName = (slug.isEmpty ? L("mi-rastro", "my-trail") : L("rastro-", "trail-") + slug) + "." + TrailCodec.fileExtension
+        let fileName = (slug.isEmpty ? L("mi-recorrido", "my-trail") : L("recorrido-", "trail-") + slug) + "." + TrailCodec.fileExtension
         let url = FileManager.default.temporaryDirectory.appendingPathComponent(fileName)
         do {
             try data.write(to: url, options: .atomic)
@@ -96,7 +96,7 @@ final class AppModel {
         do {
             let trail = try TrailCodec.decode(data)
             if let mine = myTrail, demo == nil, mine.sightings == trail.sightings, !mine.sightings.isEmpty {
-                importMessage = L("Ese es tu propio rastro. Pídele a tu pareja el suyo.", "That is your own trail. Ask your partner for theirs.")
+                importMessage = L("Ese es tu propio recorrido. Pídele a tu pareja el suyo.", "That is your own trail. Ask your partner for theirs.")
                 return
             }
             leaveDemo()
@@ -105,9 +105,9 @@ final class AppModel {
             importMessage = nil
             recompute()
         } catch TrailCodec.DecodingFailure.unsupportedVersion {
-            importMessage = L("Ese rastro viene de una versión más nueva de la app.", "That trail comes from a newer version of the app.")
+            importMessage = L("Ese archivo viene de una versión más nueva de la app.", "That trail comes from a newer version of the app.")
         } catch {
-            importMessage = L("Ese archivo no es un rastro de Near Miss.", "That file is not a Near Miss trail.")
+            importMessage = L("Ese archivo no es un recorrido de Near Miss.", "That file is not a Near Miss trail.")
         }
     }
 
